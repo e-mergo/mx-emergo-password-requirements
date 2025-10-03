@@ -54,7 +54,7 @@ export function MxPasswordRequirements({
     const matchExact = (r, str) => str === str.match(r)[0];
 
     // Get input to evaluate
-    const input = passwordAttribute.value || "";
+    const input = passwordAttribute?.value || "";
 
     // Setup list of evaluated requirements
     const requirements = [
@@ -94,7 +94,7 @@ export function MxPasswordRequirements({
     const allSatisfied = requirements.filter(a => a.required).every(a => a.satisfied);
 
     // Update evaluation attribute
-    evaluationAttribute.setValue(allSatisfied);
+    evaluationAttribute?.setValue(allSatisfied);
 
     return (
         <div
