@@ -10,21 +10,24 @@ import classNames from "classnames";
  * @param {Object} icon      Icon object. See {@link https://docs.mendix.com/apidocs-mxsdk/apidocs/pluggable-widgets-client-apis/#icon-value}.
  */
 export function Icon({ className, icon }) {
+    // Icon value is undefined while it is loading
+    const value = icon?.value;
+
     return (
         <Fragment>
-            {icon && icon.value.iconClass && (
+            {value?.iconClass && (
                 <span
                     aria-hidden
                     className={classNames(
                         className,
                         {
-                            glyphicon: "glyph" === icon.value.type
+                            glyphicon: "glyph" === value.type
                         },
-                        icon.value.iconClass
+                        value.iconClass
                     )}
                 ></span>
             )}
-            {icon && icon.value.iconUrl && <img className={className} aria-hidden src={icon.value.iconUrl} />}
+            {value?.iconUrl && <img className={className} aria-hidden src={value.iconUrl} />}
         </Fragment>
     );
 }

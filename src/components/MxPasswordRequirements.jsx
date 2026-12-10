@@ -53,16 +53,24 @@ export function MxPasswordRequirements({
     // See: https://stackoverflow.com/a/447258/3601434
     const matchExact = (r, str) => str === str.match(r)[0];
 
+    // Only evaluate when the input and all policy expressions are loaded
+    const isAvailable = [passwordAttribute, requireNumCharacters, requireDigit, requireMixedCase, requireSymbol].every(
+        value => "available" === value?.status
+    );
+
     // Get input to evaluate
     const input = passwordAttribute?.value || "";
+
+    // Get minimum length, which is undefined while the expression is loading
+    const minLength = requireNumCharacters?.value?.toNumber() ?? 0;
 
     // Setup list of evaluated requirements
     const requirements = [
         {
             className: "require-minimum-length",
-            label: (labelNumCharacters.value || "").replace("%num%", requireNumCharacters.value.toString()),
-            required: requireNumCharacters.value.toNumber() > 0,
-            satisfied: input.length >= requireNumCharacters.value.toNumber()
+            label: (labelNumCharacters.value || "").replace("%num%", minLength.toString()),
+            required: minLength > 0,
+            satisfied: input.length >= minLength
         },
         {
             className: "require-digit",
@@ -96,6 +104,7 @@ export function MxPasswordRequirements({
     // Update evaluation attribute after render, only when it is writable and the evaluation changed
     useEffect(() => {
         if (
+            isAvailable &&
             evaluationAttribute &&
             "available" === evaluationAttribute.status &&
             !evaluationAttribute.readOnly &&
@@ -103,7 +112,12 @@ export function MxPasswordRequirements({
         ) {
             evaluationAttribute.setValue(allSatisfied);
         }
-    }, [evaluationAttribute, allSatisfied]);
+    }, [isAvailable, evaluationAttribute, allSatisfied]);
+
+    // Render nothing until the requirements can be evaluated
+    if (!isAvailable) {
+        return null;
+    }
 
     return (
         <div
