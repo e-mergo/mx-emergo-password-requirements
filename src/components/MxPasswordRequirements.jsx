@@ -1,4 +1,4 @@
-import { createElement } from "react";
+import { createElement, useEffect } from "react";
 import { SingleRequirement } from "./SingleRequirement";
 import classNames from "classnames";
 
@@ -93,8 +93,17 @@ export function MxPasswordRequirements({
     // Check all required satisfactions
     const allSatisfied = requirements.filter(a => a.required).every(a => a.satisfied);
 
-    // Update evaluation attribute
-    evaluationAttribute?.setValue(allSatisfied);
+    // Update evaluation attribute after render, only when it is writable and the evaluation changed
+    useEffect(() => {
+        if (
+            evaluationAttribute &&
+            "available" === evaluationAttribute.status &&
+            !evaluationAttribute.readOnly &&
+            allSatisfied !== evaluationAttribute.value
+        ) {
+            evaluationAttribute.setValue(allSatisfied);
+        }
+    }, [evaluationAttribute, allSatisfied]);
 
     return (
         <div
