@@ -1,4 +1,4 @@
-import { createElement, useEffect } from "react";
+import { createElement, useEffect, useId } from "react";
 import { SingleRequirement } from "./SingleRequirement";
 import classNames from "classnames";
 
@@ -22,6 +22,8 @@ import classNames from "classnames";
  * @param {Object} options.labelMixedCaseLower  Widget lowercase password requirement label.
  * @param {Object} options.labelMixedCaseUpper  Widget uppercase password requirement label.
  * @param {Object} options.labelSymbol          Widget symbol password requirement label.
+ * @param {Object} options.labelSatisfied       Widget screen reader label for a satisfied requirement.
+ * @param {Object} options.labelNotSatisfied    Widget screen reader label for a requirement that is not satisfied.
  * @param {Object} options.style                Element styles.
  */
 export function MxPasswordRequirements({
@@ -40,8 +42,13 @@ export function MxPasswordRequirements({
     labelMixedCaseLower,
     labelMixedCaseUpper,
     labelSymbol,
+    labelSatisfied,
+    labelNotSatisfied,
     style
 }) {
+    // Link the list to its heading for assistive technology
+    const headingId = useId();
+
     // Define test regexes which are checking for invalid requirements, all situations where the input does NOT match.
     // See https://stackoverflow.com/a/33589907
     const digitRegex = /[^0-9]*/;
@@ -130,10 +137,23 @@ export function MxPasswordRequirements({
             })}
             style={style}
         >
-            <p className="requirements-heading">{labelHeading.value}</p>
-            {requirements.map((props, index) => (
-                <SingleRequirement key={index} {...props} icon={props.satisfied ? iconSatisfied : iconNotSatisfied} />
-            ))}
+            <p id={headingId} className="requirements-heading">
+                {labelHeading.value}
+            </p>
+            <ul className="requirements-list" aria-labelledby={headingId} aria-live="polite">
+                {requirements
+                    .filter(item => item.required)
+                    .map(item => (
+                        <SingleRequirement
+                            key={item.className}
+                            className={item.className}
+                            label={item.label}
+                            satisfied={item.satisfied}
+                            icon={item.satisfied ? iconSatisfied : iconNotSatisfied}
+                            status={(item.satisfied ? labelSatisfied.value : labelNotSatisfied.value) || ""}
+                        />
+                    ))}
+            </ul>
         </div>
     );
 }

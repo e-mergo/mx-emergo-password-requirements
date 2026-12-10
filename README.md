@@ -38,6 +38,10 @@ Set the visibility of the password requirements like any other widget.
 
 To support multiple languages, the text in the widget can be changed and translated. Editable captions include 1) Heading, 2) Minimum length, 3) Require digit, 4) Require lowercase, 5) Require uppercase and 6) Require symbol.
 
+### Accessibility
+
+The requirements are rendered as a list that is labelled by the heading. Each requirement includes a status text for screen readers, which is not shown on screen. Changes in the status of a requirement are announced while the user types. The status texts can be changed and translated in the "Screen readers" captions: 1) Satisfied and 2) Not satisfied.
+
 ## Usage
 
 Follow these steps to add the widget to your Mendix project:
@@ -55,9 +59,11 @@ The widget is configured with custom styling. The widget can be styled through C
 -   'all-satisfied' or 'not-all-satisfied' is the class name of the widget when all requirements are evaluated.
 -   'has-require-digit', 'has-require-mixed-case' and 'has-require-symbol' are the class names of the widget when the corresponding requirement is enabled.
 -   'requirements-heading' is the class name of the heading text.
+-   'requirements-list' is the class name of the list of requirements.
 -   'requirement-item' is the class name of a single requirement.
 -   'requirement-icon' is the class name of the icon of a single requirement.
 -   'requirement-label' is the class name of the label of a single requirement.
+-   'requirement-status' is the class name of the visually hidden status text of a single requirement.
 -   'is-satisfied' or 'not-satisfied' is the class name of an evaluated single requirement.
 
 The widget is configured with custom css properties defined on the 'password-requirements' class.
