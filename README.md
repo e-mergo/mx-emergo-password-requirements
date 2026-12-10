@@ -53,6 +53,7 @@ The widget is configured with custom styling. The widget can be styled through C
 
 -   'password-requirements' is the class name of the widget.
 -   'all-satisfied' or 'not-all-satisfied' is the class name of the widget when all requirements are evaluated.
+-   'has-require-digit', 'has-require-mixed-case' and 'has-require-symbol' are the class names of the widget when the corresponding requirement is enabled.
 -   'requirements-heading' is the class name of the heading text.
 -   'requirement-item' is the class name of a single requirement.
 -   'requirement-icon' is the class name of the icon of a single requirement.

@@ -122,9 +122,9 @@ export function MxPasswordRequirements({
     return (
         <div
             className={classNames(className, {
-                "require-digit": requireDigit,
-                "require-mixed-case": requireMixedCase,
-                "require-symbol": requireSymbol,
+                "has-require-digit": requireDigit.value,
+                "has-require-mixed-case": requireMixedCase.value,
+                "has-require-symbol": requireSymbol.value,
                 "all-satisfied": allSatisfied,
                 "not-all-satisfied": !allSatisfied
             })}
