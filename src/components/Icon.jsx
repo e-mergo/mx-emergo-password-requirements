@@ -27,7 +27,7 @@ export function Icon({ className, icon }) {
                     )}
                 ></span>
             )}
-            {value?.iconUrl && <img className={className} aria-hidden src={value.iconUrl} />}
+            {value?.iconUrl && <img className={className} aria-hidden alt="" src={value.iconUrl} />}
         </Fragment>
     );
 }
