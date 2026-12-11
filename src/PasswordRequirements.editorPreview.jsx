@@ -55,7 +55,7 @@ export function preview({
             })}
             style={styleObject}
         >
-            <p className="requirements-heading">{labelHeading}</p>
+            {labelHeading?.trim() && <p className="requirements-heading">{labelHeading}</p>}
             <ul className="requirements-list">
                 {requirements.map(({ key, label }) => (
                     <SingleRequirement

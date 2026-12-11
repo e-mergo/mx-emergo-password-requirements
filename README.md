@@ -49,7 +49,7 @@ To support multiple languages, the text in the widget can be changed and transla
 
 ### Accessibility
 
-The requirements are rendered as a list that is labelled by the heading. Each requirement includes a status text for screen readers, which is not shown on screen. Changes in the status of a requirement are announced while the user types. The status texts can be changed and translated in the "Screen readers" captions: 1) Satisfied and 2) Not satisfied.
+The requirements are rendered as a list that is labelled by the heading. When the heading caption is empty, the heading is left out and the list has no label, so place the widget where the context makes clear what the list is for. Each requirement includes a status text for screen readers, which is not shown on screen. Changes in the status of a requirement are announced while the user types. The status texts can be changed and translated in the "Screen readers" captions: 1) Satisfied and 2) Not satisfied.
 
 ## Usage
 
@@ -68,7 +68,7 @@ The widget can be styled through CSS in your project's theme styles.
 -   **all-satisfied** is added to the wrapper element when every enabled requirement is satisfied, **not-all-satisfied** when at least one is not.
 -   **has-require-digit**, **has-require-mixed-case** and **has-require-symbol** are added to the wrapper element when the corresponding requirement is enabled.
 -   **is-empty** is added to the wrapper element while the password is empty, so before the user typed anything or after clearing the input. The requirements are still evaluated, so the other classes are added as well.
--   **requirements-heading** defines the heading text.
+-   **requirements-heading** defines the heading text. It is not rendered when the heading caption is empty.
 -   **requirements-list** defines the list of requirements. The widget removes the list's default margin, padding and bullets.
 -   **requirement-item** defines a single requirement in the list. Only enabled requirements are shown.
 -   **require-minimum-length**, **require-digit**, **require-lowercase**, **require-uppercase** and **require-symbol** are added to the item of the corresponding requirement.

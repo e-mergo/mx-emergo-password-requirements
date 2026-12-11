@@ -101,6 +101,9 @@ export function MxPasswordRequirements({
         return null;
     }
 
+    // Only label the list with a heading that has text, or screen readers announce an unlabelled list
+    const heading = labelHeading.value?.trim();
+
     return (
         <div
             className={classNames(className, {
@@ -114,10 +117,12 @@ export function MxPasswordRequirements({
             })}
             style={style}
         >
-            <p id={headingId} className="requirements-heading">
-                {labelHeading.value}
-            </p>
-            <ul className="requirements-list" aria-labelledby={headingId} aria-live="polite">
+            {heading && (
+                <p id={headingId} className="requirements-heading">
+                    {labelHeading.value}
+                </p>
+            )}
+            <ul className="requirements-list" aria-labelledby={heading ? headingId : undefined} aria-live="polite">
                 {requirements
                     .filter(item => item.required)
                     .map(item => (
