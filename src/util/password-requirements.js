@@ -131,6 +131,8 @@ export function evaluateRequirements(
 /**
  * Return the label of the minimum length requirement, with the minimum length filled in
  *
+ * Every %num% placeholder in the label is replaced.
+ *
  * @since 1.1.0
  *
  * @param  {String}        label     Label, which may contain the %num% placeholder.
@@ -138,7 +140,8 @@ export function evaluateRequirements(
  * @return {String} Label
  */
 export function formatMinimumLengthLabel(label, minLength) {
-    return (label || "").replace("%num%", String(minLength));
+    // Split and join, so the value is inserted literally, without replacement patterns like "$&"
+    return (label || "").split("%num%").join(String(minLength));
 }
 
 /**

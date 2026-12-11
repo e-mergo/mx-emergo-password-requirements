@@ -284,6 +284,14 @@ describe("formatMinimumLengthLabel", () => {
         assert.equal(formatMinimumLengthLabel("%num% characters minimum", "n"), "n characters minimum");
     });
 
+    it("fills in every placeholder", () => {
+        assert.equal(formatMinimumLengthLabel("%num% characters (at least %num%)", 12), "12 characters (at least 12)");
+    });
+
+    it("inserts the value literally", () => {
+        assert.equal(formatMinimumLengthLabel("%num% characters minimum", "$&"), "$& characters minimum");
+    });
+
     it("keeps a label without placeholder", () => {
         assert.equal(formatMinimumLengthLabel("Long enough", 12), "Long enough");
     });
