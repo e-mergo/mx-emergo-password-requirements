@@ -62,27 +62,54 @@ Follow these steps to add the widget to your Mendix project:
 
 ## Styling
 
-The widget is configured with custom styling. The widget can be styled through CSS in your project's theme styles.
+The widget can be styled through CSS in your project's theme styles.
 
--   'widget-password-requirements' is the class name of the widget. The previous class name 'password-requirements' is deprecated and will be removed in a future version.
--   'all-satisfied' or 'not-all-satisfied' is the class name of the widget when all requirements are evaluated.
--   'has-require-digit', 'has-require-mixed-case' and 'has-require-symbol' are the class names of the widget when the corresponding requirement is enabled.
--   'requirements-heading' is the class name of the heading text.
--   'requirements-list' is the class name of the list of requirements.
--   'requirement-item' is the class name of a single requirement.
--   'requirement-icon' is the class name of the icon of a single requirement.
--   'requirement-label' is the class name of the label of a single requirement.
--   'requirement-status' is the class name of the visually hidden status text of a single requirement.
--   'is-satisfied' or 'not-satisfied' is the class name of an evaluated single requirement.
+-   **widget-password-requirements** defines the widget's wrapper element.
+-   **all-satisfied** is added to the wrapper element when every enabled requirement is satisfied, **not-all-satisfied** when at least one is not.
+-   **has-require-digit**, **has-require-mixed-case** and **has-require-symbol** are added to the wrapper element when the corresponding requirement is enabled.
+-   **requirements-heading** defines the heading text.
+-   **requirements-list** defines the list of requirements. The widget removes the list's default margin, padding and bullets.
+-   **requirement-item** defines a single requirement in the list. Only enabled requirements are shown.
+-   **require-minimum-length**, **require-digit**, **require-lowercase**, **require-uppercase** and **require-symbol** are added to the item of the corresponding requirement.
+-   **is-satisfied** is added to an item when its requirement is satisfied, **not-satisfied** when it is not.
+-   **requirement-icon** defines the icon of an item.
+-   **requirement-label** defines the label of an item.
+-   **requirement-status** defines the status text of an item for screen readers. It is visually hidden; keep it that way, or screen reader users hear the status twice.
 
-Some CSS custom properties are defined on `:root` to allow for more detailed control over widget styling. Set them on `:root`, on the widget's class or on any element that contains the widget.
+For example, hide the requirements that are already satisfied:
 
--   '--widget-password-requirements-not-satisfied-color' contains the text color for one requirement or all requirements that are not satisfied. Default: `#6b6b71`.
--   '--widget-password-requirements-satisfied-color' contains the text color for one requirement or all requirements that are satisfied. Default: `#26a95f`.
--   '--widget-password-requirements-margin-bottom' contains the space below the widget. Default: `16px`.
--   '--widget-password-requirements-item-gap' contains the space between the icon and the label of a requirement. Default: `4px`.
+```css
+.widget-password-requirements .requirement-item.is-satisfied {
+    display: none;
+}
+```
 
-The previous custom properties '--not-satisfied-color' and '--satisfied-color' are deprecated and will be removed in a future version. When a theme still sets them, they take precedence over the new properties.
+These CSS custom properties control the colors and spacing of the widget. Their defaults are defined on `:root`. Set them on `:root`, on the widget's class or on any element that contains the widget:
+
+```
+// Text color of the heading and of the requirements that are not satisfied. Default: #6b6b71
+--widget-password-requirements-not-satisfied-color
+
+// Text color of the requirements that are satisfied, and of the heading when all are. Default: #26a95f
+--widget-password-requirements-satisfied-color
+
+// Space below the widget. Default: 16px
+--widget-password-requirements-margin-bottom
+
+// Space between the icon and the label of a requirement. Default: 4px
+--widget-password-requirements-item-gap
+```
+
+For example, use the colors of your theme:
+
+```css
+.widget-password-requirements {
+    --widget-password-requirements-not-satisfied-color: var(--font-color-detail);
+    --widget-password-requirements-satisfied-color: var(--brand-success);
+}
+```
+
+The class name **password-requirements** and the custom properties `--not-satisfied-color` and `--satisfied-color` of version 1.0.0 still work, but are deprecated and will be removed in a future version. When a theme still sets the deprecated custom properties, they take precedence over the new ones.
 
 ## FAQ
 
