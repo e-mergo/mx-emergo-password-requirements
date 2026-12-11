@@ -67,6 +67,7 @@ The widget can be styled through CSS in your project's theme styles.
 -   **widget-password-requirements** defines the widget's wrapper element.
 -   **all-satisfied** is added to the wrapper element when every enabled requirement is satisfied, **not-all-satisfied** when at least one is not.
 -   **has-require-digit**, **has-require-mixed-case** and **has-require-symbol** are added to the wrapper element when the corresponding requirement is enabled.
+-   **is-empty** is added to the wrapper element while the password is empty, so before the user typed anything or after clearing the input. The requirements are still evaluated, so the other classes are added as well.
 -   **requirements-heading** defines the heading text.
 -   **requirements-list** defines the list of requirements. The widget removes the list's default margin, padding and bullets.
 -   **requirement-item** defines a single requirement in the list. Only enabled requirements are shown.
@@ -81,6 +82,14 @@ For example, hide the requirements that are already satisfied:
 ```css
 .widget-password-requirements .requirement-item.is-satisfied {
     display: none;
+}
+```
+
+Or hide the satisfied and not satisfied icons until the user starts typing:
+
+```css
+.widget-password-requirements.is-empty .requirement-icon {
+    visibility: hidden;
 }
 ```
 

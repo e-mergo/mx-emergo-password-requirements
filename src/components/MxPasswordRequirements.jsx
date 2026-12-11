@@ -103,7 +103,9 @@ export function MxPasswordRequirements({
                 "has-require-mixed-case": requireMixedCase.value,
                 "has-require-symbol": requireSymbol.value,
                 "all-satisfied": allSatisfied,
-                "not-all-satisfied": !allSatisfied
+                "not-all-satisfied": !allSatisfied,
+                // Nothing typed yet
+                "is-empty": !passwordAttribute.value
             })}
             style={style}
         >
