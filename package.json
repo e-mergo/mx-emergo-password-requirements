@@ -1,7 +1,7 @@
 {
     "name": "passwordrequirements",
     "widgetName": "PasswordRequirements",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "description": "Mendix custom widget for displaying evaluations of password requirements.",
     "author": "E-mergo, Laurens Offereins",
     "engines": {
@@ -9,7 +9,7 @@
     },
     "license": "MIT",
     "config": {
-        "projectPath": "../../WidgetDevelopment",
+        "projectPath": "../../<ProjectFolder>",
         "mendixHost": "http://localhost:8080",
         "developmentPort": 3000
     },
