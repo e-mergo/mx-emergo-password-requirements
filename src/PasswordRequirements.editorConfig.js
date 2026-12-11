@@ -1,100 +1,76 @@
-/**
- * @typedef Property
- * @type {object}
- * @property {string} key
- * @property {string} caption
- * @property {string} description
- * @property {string[]} objectHeaders
- * @property {ObjectProperties[]} objects
- * @property {Properties[]} properties
- */
+import { getPreviewRequirements } from "./util/preview-requirements";
 
 /**
- * @typedef ObjectProperties
- * @type {object}
- * @property {PropertyGroup[]} properties
- * @property {string[]} captions
+ * Return the widget appearance definition
+ *
+ * Shows the heading and the requirements of the password policy in structure mode. Requirements with a dynamic
+ * expression are shown and marked as dynamic.
+ *
+ * @since 1.1.0
+ *
+ * @param  {Object}  values     Widget property values.
+ * @param  {Boolean} isDarkMode Whether Studio Pro uses the dark theme.
+ * @param  {Array}   version    Studio Pro version.
+ * @return {Object}  Preview definition
  */
+export function getPreview(values, isDarkMode, version) {
+    // Color for secondary text
+    const mutedColor = isDarkMode ? "#A6A6A6" : "#6C717C";
+    const requirements = getPreviewRequirements(values);
 
-/**
- * @typedef PropertyGroup
- * @type {object}
- * @property {string} caption
- * @property {PropertyGroup[]} propertyGroups
- * @property {Property[]} properties
- */
-
-/**
- * @typedef Properties
- * @type {PropertyGroup}
- */
-
-/**
- * @typedef Problem
- * @type {object}
- * @property {string} property
- * @property {("error" | "warning" | "deprecation")} severity
- * @property {string} message
- * @property {string} studioMessage
- * @property {string} url
- * @property {string} studioUrl
- */
-
-/**
- * @param {object} values
- * @param {Properties} defaultProperties
- * @param {("web"|"desktop")} target
- * @returns {Properties}
- */
-export function getProperties(values, defaultProperties, target) {
-    // Do the values manipulation here to control the visibility of properties in Studio and Studio Pro conditionally.
-    /* Example
-    if (values.myProperty === "custom") {
-        delete defaultProperties.properties.myOtherProperty;
-    }
-    */
-    return defaultProperties;
+    return {
+        type: "Container",
+        borders: true,
+        padding: 8,
+        children: [
+            {
+                type: "Container",
+                padding: 4,
+                children: [{ type: "Text", content: values.labelHeading || "[No heading]", bold: true }]
+            },
+            ...(requirements.length
+                ? requirements.map(requirement => getRequirementPreview(requirement, mutedColor))
+                : [
+                      {
+                          type: "Container",
+                          padding: 4,
+                          children: [{ type: "Text", content: "No requirements", fontColor: mutedColor }]
+                      }
+                  ])
+        ]
+    };
 }
 
-// /**
-//  * @param {Object} values
-//  * @returns {Problem[]} returns a list of problems.
-//  */
-// export function check(values) {
-//    /** @type {Problem[]} */
-//    const errors = [];
-//    // Add errors to the above array to throw errors in Studio and Studio Pro.
-//    /* Example
-//    if (values.myProperty !== "custom") {
-//        errors.push({
-//            property: `myProperty`,
-//            message: `The value of 'myProperty' is different of 'custom'.`,
-//            url: "https://github.com/myrepo/mywidget"
-//        });
-//    }
-//    */
-//    return errors;
-// }
+/**
+ * Return the structure preview of a single requirement
+ *
+ * @param  {Object} requirement Requirement, as returned by getPreviewRequirements().
+ * @param  {String} mutedColor  Font color for secondary text.
+ * @return {Object} Preview definition
+ */
+function getRequirementPreview({ label, dynamic }, mutedColor) {
+    return {
+        type: "RowLayout",
+        padding: 4,
+        columnSize: "grow",
+        children: [
+            // Empty circle, like a requirement that is not satisfied yet
+            { type: "Text", content: "\u25CB", fontColor: mutedColor, grow: 0 },
+            { type: "Text", content: `\u2002${label || "[No caption]"}` },
+            dynamic && { type: "Text", content: "Dynamic", fontColor: mutedColor, grow: 0 }
+        ].filter(Boolean)
+    };
+}
 
-// /**
-//  * @param {object} values
-//  * @param {boolean} isDarkMode
-//  * @param {number[]} version
-//  * @returns {object}
-//  */
-// export function getPreview(values, isDarkMode, version) {
-//     // Customize your pluggable widget appearance for Studio Pro.
-//     return {
-//         type: "Container",
-//         children: []
-//     };
-// }
-
-// /**
-//  * @param {Object} values
-//  * @param {("web"|"desktop")} platform
-//  * @returns {string}
-//  */
-// export function getCustomCaption(values, platform) {
-//     return "PasswordRequirements";
-// }
+/**
+ * Return the custom widget caption
+ *
+ * @since 1.1.0
+ *
+ * @param  {Object} values   Widget property values.
+ * @param  {String} platform Studio Pro platform.
+ * @return {String} Custom caption
+ */
+export function getCustomCaption(values, platform) {
+    return values.passwordAttribute ? `Password Requirements (${values.passwordAttribute})` : "Password Requirements";
+}

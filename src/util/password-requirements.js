@@ -129,6 +129,19 @@ export function evaluateRequirements(
 }
 
 /**
+ * Return the label of the minimum length requirement, with the minimum length filled in
+ *
+ * @since 1.1.0
+ *
+ * @param  {String}        label     Label, which may contain the %num% placeholder.
+ * @param  {Number|String} minLength Minimum length, or a text to show in its place.
+ * @return {String} Label
+ */
+export function formatMinimumLengthLabel(label, minLength) {
+    return (label || "").replace("%num%", String(minLength));
+}
+
+/**
  * Check whether all required requirements are satisfied
  *
  * @since 1.1.0

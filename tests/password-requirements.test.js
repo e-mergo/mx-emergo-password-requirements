@@ -4,6 +4,7 @@ import {
     SYMBOLS,
     areAllSatisfied,
     evaluateRequirements,
+    formatMinimumLengthLabel,
     usesUnicodeCharacters
 } from "../src/util/password-requirements";
 
@@ -270,6 +271,26 @@ describe("usesUnicodeCharacters", () => {
         for (const version of [undefined, null, "", "11", "abc", "x.y.z"]) {
             assert.equal(usesUnicodeCharacters(version), false, JSON.stringify(version));
         }
+    });
+});
+
+describe("formatMinimumLengthLabel", () => {
+    it("fills in the minimum length", () => {
+        assert.equal(formatMinimumLengthLabel("%num% characters minimum", 12), "12 characters minimum");
+        assert.equal(formatMinimumLengthLabel("Minstens %num% karakters", 8), "Minstens 8 karakters");
+    });
+
+    it("fills in a text in place of the minimum length", () => {
+        assert.equal(formatMinimumLengthLabel("%num% characters minimum", "n"), "n characters minimum");
+    });
+
+    it("keeps a label without placeholder", () => {
+        assert.equal(formatMinimumLengthLabel("Long enough", 12), "Long enough");
+    });
+
+    it("returns an empty label for a missing label", () => {
+        assert.equal(formatMinimumLengthLabel(undefined, 12), "");
+        assert.equal(formatMinimumLengthLabel(null, 12), "");
     });
 });
 

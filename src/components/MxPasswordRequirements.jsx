@@ -1,6 +1,11 @@
 import { createElement, useEffect, useId } from "react";
 import { SingleRequirement } from "./SingleRequirement";
-import { areAllSatisfied, evaluateRequirements, usesUnicodeCharacters } from "../util/password-requirements";
+import {
+    areAllSatisfied,
+    evaluateRequirements,
+    formatMinimumLengthLabel,
+    usesUnicodeCharacters
+} from "../util/password-requirements";
 import classNames from "classnames";
 
 /**
@@ -71,7 +76,7 @@ export function MxPasswordRequirements({
 
     // Map each requirement to its label
     const labels = {
-        "minimum-length": (labelNumCharacters.value || "").replace("%num%", minLength.toString()),
+        "minimum-length": formatMinimumLengthLabel(labelNumCharacters.value, minLength),
         digit: labelDigit.value || "",
         lowercase: labelMixedCaseLower.value || "",
         uppercase: labelMixedCaseUpper.value || "",
