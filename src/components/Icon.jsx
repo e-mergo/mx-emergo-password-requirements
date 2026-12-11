@@ -6,8 +6,8 @@ import classNames from "classnames";
  *
  * @since 1.0.0
  *
- * @param {String} className Icon class name.
- * @param {Object} icon      Icon object. See {@link https://docs.mendix.com/apidocs-mxsdk/apidocs/pluggable-widgets-client-apis/#icon-value}.
+ * @param {String} options.className Icon class name.
+ * @param {Object} options.icon      Icon object. See {@link https://docs.mendix.com/apidocs-mxsdk/apidocs/pluggable-widgets-client-apis/#icon-value}.
  */
 export function Icon({ className, icon }) {
     // Icon value is undefined while it is loading
