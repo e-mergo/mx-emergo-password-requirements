@@ -5,7 +5,7 @@
             <widgetFile path="PasswordRequirements.xml" />
         </widgetFiles>
         <files>
-            <file path="e-mergo/passwordrequirements" />
+            <file path="emergo/passwordrequirements" />
         </files>
     </clientModule>
 </package>
