@@ -1,47 +1,128 @@
 /**
+ * Characters that count as a symbol, as defined by the Mendix runtime in every supported version
+ *
+ * @since 1.1.0
+ *
+ * @type {String}
+ */
+export const SYMBOLS = "`~!@#$%^&*()-_=+[{]}\\|;:'\"<,>./?";
+
+/**
+ * First Mendix version that is known to check digits and letters with Unicode character classes
+ *
+ * Mendix 9.24 only accepts ASCII digits and letters, Mendix 10.18 and later accept any Unicode digit and
+ * letter. The versions in between were not verified, so they are treated like Mendix 9.
+ *
+ * @type {Number[]}
+ */
+const UNICODE_CHARACTERS_SINCE = [10, 18];
+
+// Character tests, per set of rules
+const CHARACTER_TESTS = {
+    ascii: {
+        digit: /^[0-9]$/,
+        lowercase: /^[a-z]$/,
+        uppercase: /^[A-Z]$/
+    },
+    unicode: {
+        digit: /^\p{Nd}$/u,
+        lowercase: /^\p{Lowercase}$/u,
+        uppercase: /^\p{Uppercase}$/u
+    }
+};
+
+/**
+ * Check whether the Mendix runtime checks digits and letters with Unicode character classes
+ *
+ * @since 1.1.0
+ *
+ * @param  {String}  mendixVersion Mendix version, like "10.24.28.129343" from `window.mx.version`.
+ * @return {Boolean} Whether Unicode character classes apply. False for an unknown version.
+ */
+export function usesUnicodeCharacters(mendixVersion) {
+    const [major, minor] = String(mendixVersion || "")
+        .split(".")
+        .map(part => parseInt(part, 10));
+
+    // Require both a major and a minor version
+    if (!Number.isInteger(major) || !Number.isInteger(minor)) {
+        return false;
+    }
+
+    const [sinceMajor, sinceMinor] = UNICODE_CHARACTERS_SINCE;
+
+    return major > sinceMajor || (major === sinceMajor && minor >= sinceMinor);
+}
+
+/**
+ * Check whether any UTF-16 code unit of a string passes a test
+ *
+ * Like the Mendix runtime, characters outside the Basic Multilingual Plane are tested as two separate
+ * surrogates, which never match a character class.
+ *
+ * @param  {String}   password Password to test.
+ * @param  {Function} matches  Test for a single code unit.
+ * @return {Boolean} Whether any code unit passes the test
+ */
+const hasCharacter = (password, matches) => {
+    for (let i = 0; i < password.length; i++) {
+        if (matches(password[i])) {
+            return true;
+        }
+    }
+
+    return false;
+};
+
+/**
  * Evaluate a password against the password policy
  *
  * Returns every requirement, including the ones that are not required by the policy.
  *
  * @since 1.1.0
  *
- * @param  {String}  input                    Password to evaluate.
- * @param  {Object}  options                  Password policy.
- * @param  {Number}  options.minLength        Minimum number of characters. 0 disables the requirement.
- * @param  {Boolean} options.requireDigit     Whether a digit is required.
- * @param  {Boolean} options.requireMixedCase Whether both a lowercase and an uppercase letter are required.
- * @param  {Boolean} options.requireSymbol    Whether a symbol is required.
+ * @param  {String}  input                     Password to evaluate.
+ * @param  {Object}  options                   Password policy.
+ * @param  {Number}  options.minLength         Minimum number of characters. 0 disables the requirement.
+ * @param  {Boolean} options.requireDigit      Whether a digit is required.
+ * @param  {Boolean} options.requireMixedCase  Whether both a lowercase and an uppercase letter are required.
+ * @param  {Boolean} options.requireSymbol     Whether a symbol is required.
+ * @param  {Boolean} options.unicodeCharacters Whether any Unicode digit and letter counts, instead of ASCII only.
  * @return {Object[]} Requirements, each with `key`, `required` and `satisfied`.
  */
-export function evaluateRequirements(input, { minLength, requireDigit, requireMixedCase, requireSymbol }) {
+export function evaluateRequirements(
+    input,
+    { minLength, requireDigit, requireMixedCase, requireSymbol, unicodeCharacters }
+) {
     const password = input || "";
+    const tests = CHARACTER_TESTS[unicodeCharacters ? "unicode" : "ascii"];
 
     return [
         {
             key: "minimum-length",
             required: minLength > 0,
+            // Length in UTF-16 code units, like the Mendix runtime
             satisfied: password.length >= minLength
         },
         {
             key: "digit",
             required: !!requireDigit,
-            satisfied: /[0-9]/.test(password)
+            satisfied: hasCharacter(password, char => tests.digit.test(char))
         },
         {
             key: "lowercase",
             required: !!requireMixedCase,
-            satisfied: /[a-z]/.test(password)
+            satisfied: hasCharacter(password, char => tests.lowercase.test(char))
         },
         {
             key: "uppercase",
             required: !!requireMixedCase,
-            satisfied: /[A-Z]/.test(password)
+            satisfied: hasCharacter(password, char => tests.uppercase.test(char))
         },
         {
             key: "symbol",
             required: !!requireSymbol,
-            // Any character that is not an ASCII letter or digit
-            satisfied: /[^0-9a-zA-Z]/.test(password)
+            satisfied: hasCharacter(password, char => SYMBOLS.includes(char))
         }
     ];
 }

@@ -1,6 +1,11 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { areAllSatisfied, evaluateRequirements } from "../src/util/password-requirements";
+import {
+    SYMBOLS,
+    areAllSatisfied,
+    evaluateRequirements,
+    usesUnicodeCharacters
+} from "../src/util/password-requirements";
 
 // Policy with every requirement enabled
 const fullPolicy = { minLength: 12, requireDigit: true, requireMixedCase: true, requireSymbol: true };
@@ -120,24 +125,100 @@ describe("evaluateRequirements", () => {
             assert.equal(satisfiedByKey("aB").uppercase, true);
         });
 
-        it("counts any character that is not an ASCII letter or digit as a symbol", () => {
-            for (const symbol of ["!", "@", "#", "-", "_", " ", "€", "\n"]) {
+        it("counts every character of the Mendix symbol list as a symbol", () => {
+            for (const symbol of SYMBOLS) {
                 assert.equal(satisfiedByKey(`abc${symbol}`).symbol, true, JSON.stringify(symbol));
+            }
+        });
+
+        it("counts all ASCII punctuation, except the space, as a symbol", () => {
+            const punctuation = Array.from({ length: 0x7f - 0x20 }, (_, index) => String.fromCharCode(0x20 + index))
+                .filter(char => /[^0-9a-zA-Z]/.test(char))
+                .join("");
+            assert.equal(SYMBOLS.length, 32);
+            assert.equal([...SYMBOLS].sort().join(""), [...punctuation.replace(" ", "")].sort().join(""));
+        });
+
+        it("does not count other characters as a symbol", () => {
+            for (const char of [" ", "\t", "\n", "€", "£", "§", "é", "ß", "¿", "😀"]) {
+                assert.equal(satisfiedByKey(`abc${char}`).symbol, false, JSON.stringify(char));
             }
             assert.equal(satisfiedByKey("abcABC123").symbol, false);
         });
 
-        // Current behavior: character classes are ASCII only. Update these tests when that changes.
-        it("treats accented letters as symbols, not as letters", () => {
-            assert.deepEqual(satisfiedByKey("é"), {
-                "minimum-length": false,
-                digit: false,
-                lowercase: false,
-                uppercase: false,
-                symbol: true
+        describe("with ASCII characters (Mendix 9)", () => {
+            it("does not count accented letters as letters", () => {
+                assert.deepEqual(satisfiedByKey("éÜ"), {
+                    "minimum-length": false,
+                    digit: false,
+                    lowercase: false,
+                    uppercase: false,
+                    symbol: false
+                });
             });
-            assert.equal(satisfiedByKey("Ü").uppercase, false);
+
+            it("does not count non-ASCII digits as digits", () => {
+                assert.equal(satisfiedByKey("٣").digit, false);
+                assert.equal(satisfiedByKey("３").digit, false);
+            });
+
+            it("is the default", () => {
+                assert.equal(satisfiedByKey("é").lowercase, false);
+                assert.equal(satisfiedByKey("é", { ...fullPolicy, unicodeCharacters: false }).lowercase, false);
+            });
         });
+
+        describe("with Unicode characters (Mendix 10.18 and later)", () => {
+            const unicodePolicy = { ...fullPolicy, unicodeCharacters: true };
+
+            it("counts accented and non-Latin letters as letters", () => {
+                for (const lower of ["é", "ü", "ß", "ø", "σ", "я"]) {
+                    assert.equal(satisfiedByKey(lower, unicodePolicy).lowercase, true, lower);
+                    assert.equal(satisfiedByKey(lower, unicodePolicy).uppercase, false, lower);
+                }
+                for (const upper of ["É", "Ü", "Ø", "Σ", "Я"]) {
+                    assert.equal(satisfiedByKey(upper, unicodePolicy).uppercase, true, upper);
+                    assert.equal(satisfiedByKey(upper, unicodePolicy).lowercase, false, upper);
+                }
+            });
+
+            it("still counts ASCII letters and digits", () => {
+                assert.deepEqual(satisfiedByKey("aB1!", unicodePolicy), {
+                    "minimum-length": false,
+                    digit: true,
+                    lowercase: true,
+                    uppercase: true,
+                    symbol: true
+                });
+            });
+
+            it("counts non-ASCII decimal digits as digits", () => {
+                assert.equal(satisfiedByKey("٣", unicodePolicy).digit, true);
+                assert.equal(satisfiedByKey("３", unicodePolicy).digit, true);
+            });
+
+            it("does not count letters without case as lowercase or uppercase", () => {
+                assert.equal(satisfiedByKey("中", unicodePolicy).lowercase, false);
+                assert.equal(satisfiedByKey("中", unicodePolicy).uppercase, false);
+            });
+
+            it("does not count characters outside the Basic Multilingual Plane, like Java", () => {
+                // Mathematical bold capital A and digit one
+                assert.equal(satisfiedByKey("\u{1d400}", unicodePolicy).uppercase, false);
+                assert.equal(satisfiedByKey("\u{1d7cf}", unicodePolicy).digit, false);
+            });
+
+            it("does not normalize combining accents", () => {
+                // "e" followed by a combining acute accent: the "e" counts, and the length is 2
+                const decomposed = "é";
+                assert.equal(satisfiedByKey(decomposed, unicodePolicy).lowercase, true);
+                assert.equal(satisfiedByKey(decomposed, { ...unicodePolicy, minLength: 2 })["minimum-length"], true);
+            });
+        });
+    });
+
+    it("counts the length in UTF-16 code units, like Java", () => {
+        assert.equal(satisfiedByKey("😀", { ...emptyPolicy, minLength: 2 })["minimum-length"], true);
     });
 
     it("satisfies every requirement for a strong password", () => {
@@ -153,6 +234,36 @@ describe("evaluateRequirements", () => {
     it("treats a missing password as an empty password", () => {
         assert.deepEqual(evaluateRequirements(undefined, fullPolicy), evaluateRequirements("", fullPolicy));
         assert.deepEqual(evaluateRequirements(null, fullPolicy), evaluateRequirements("", fullPolicy));
+    });
+});
+
+describe("usesUnicodeCharacters", () => {
+    it("is false for Mendix 9", () => {
+        assert.equal(usesUnicodeCharacters("9.24.3.8044"), false);
+        assert.equal(usesUnicodeCharacters("9.24.44.121539"), false);
+    });
+
+    it("is false for Mendix 10 before 10.18", () => {
+        assert.equal(usesUnicodeCharacters("10.0.0.12345"), false);
+        assert.equal(usesUnicodeCharacters("10.17.9.99999"), false);
+    });
+
+    it("is true from Mendix 10.18 on", () => {
+        assert.equal(usesUnicodeCharacters("10.18.0.1"), true);
+        assert.equal(usesUnicodeCharacters("10.18.3.58900"), true);
+        assert.equal(usesUnicodeCharacters("10.24.28.129343"), true);
+    });
+
+    it("is true for Mendix 11 and later, also without a build number", () => {
+        assert.equal(usesUnicodeCharacters("11.0.0"), true);
+        assert.equal(usesUnicodeCharacters("11.17.0"), true);
+        assert.equal(usesUnicodeCharacters("12.1.0"), true);
+    });
+
+    it("is false for an unknown version", () => {
+        for (const version of [undefined, null, "", "11", "abc", "x.y.z"]) {
+            assert.equal(usesUnicodeCharacters(version), false, JSON.stringify(version));
+        }
     });
 });
 

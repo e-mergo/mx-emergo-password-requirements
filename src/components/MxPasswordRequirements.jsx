@@ -1,6 +1,6 @@
 import { createElement, useEffect, useId } from "react";
 import { SingleRequirement } from "./SingleRequirement";
-import { areAllSatisfied, evaluateRequirements } from "../util/password-requirements";
+import { areAllSatisfied, evaluateRequirements, usesUnicodeCharacters } from "../util/password-requirements";
 import classNames from "classnames";
 
 /**
@@ -63,7 +63,9 @@ export function MxPasswordRequirements({
         minLength,
         requireDigit: requireDigit.value,
         requireMixedCase: requireMixedCase.value,
-        requireSymbol: requireSymbol.value
+        requireSymbol: requireSymbol.value,
+        // Follow the character rules of the Mendix runtime version
+        unicodeCharacters: usesUnicodeCharacters(window.mx?.version)
     });
     const allSatisfied = areAllSatisfied(requirements);
 

@@ -22,6 +22,15 @@ Select the attribute which holds the password input. The attribute's value is ev
 
 Set the requirements of the password to mimic the security setup. The widget cannot interpret the system's password policy, therefore the requirements need to be set manually. Requirements that can be set are 1) Minimum length, 2) Require digit, 3) Require mixed case and 4) Require symbol.
 
+The widget counts characters the same way as the Mendix runtime, which depends on the Mendix version:
+
+-   **Symbols**: only these characters count as a symbol: `` `~!@#$%^&*()-_=+[{]}\|;:'"<,>./? ``. A space, accented letters and other characters like `€` or `§` do not count as a symbol.
+-   **Digits and letters in Mendix 10.18 and later**: any Unicode digit and letter counts, so `é` counts as a lowercase letter and `É` as an uppercase letter.
+-   **Digits and letters in earlier Mendix versions**: only `0-9`, `a-z` and `A-Z` count. Accented letters like `é` do not count as a letter.
+-   **Length**: characters outside the Basic Multilingual Plane, like most emoji, count as two characters.
+
+The widget reads the Mendix version from the running app. When the version is unknown, the rules for earlier Mendix versions apply.
+
 ### Icons
 
 Set the icons used for showing when a requirement is satisfied and when it is not satisfied.
