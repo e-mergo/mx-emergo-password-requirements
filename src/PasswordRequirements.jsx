@@ -11,5 +11,11 @@ import "./ui/PasswordRequirements.scss";
  * @param {String} options.class Mendix widget class name.
  */
 export function PasswordRequirements({ class: widgetClassName, ...props }) {
-    return <MxPasswordRequirements className={classNames(widgetClassName, "password-requirements")} {...props} />;
+    return (
+        <MxPasswordRequirements
+            // The password-requirements class is deprecated, kept for existing theme styles
+            className={classNames(widgetClassName, "widget-password-requirements", "password-requirements")}
+            {...props}
+        />
+    );
 }

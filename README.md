@@ -64,7 +64,7 @@ Follow these steps to add the widget to your Mendix project:
 
 The widget is configured with custom styling. The widget can be styled through CSS in your project's theme styles.
 
--   'password-requirements' is the class name of the widget.
+-   'widget-password-requirements' is the class name of the widget. The previous class name 'password-requirements' is deprecated and will be removed in a future version.
 -   'all-satisfied' or 'not-all-satisfied' is the class name of the widget when all requirements are evaluated.
 -   'has-require-digit', 'has-require-mixed-case' and 'has-require-symbol' are the class names of the widget when the corresponding requirement is enabled.
 -   'requirements-heading' is the class name of the heading text.
@@ -75,10 +75,14 @@ The widget is configured with custom styling. The widget can be styled through C
 -   'requirement-status' is the class name of the visually hidden status text of a single requirement.
 -   'is-satisfied' or 'not-satisfied' is the class name of an evaluated single requirement.
 
-The widget is configured with custom css properties defined on the 'password-requirements' class.
+Some CSS custom properties are defined on `:root` to allow for more detailed control over widget styling. Set them on `:root`, on the widget's class or on any element that contains the widget.
 
--   '--not-satisfied-color' contains the text color for one requirement or all requirements that are not satisfied.
--   '--satisfied-color' contains the text color for one requirement or all requirements that are satisfied.
+-   '--widget-password-requirements-not-satisfied-color' contains the text color for one requirement or all requirements that are not satisfied. Default: `#6b6b71`.
+-   '--widget-password-requirements-satisfied-color' contains the text color for one requirement or all requirements that are satisfied. Default: `#26a95f`.
+-   '--widget-password-requirements-margin-bottom' contains the space below the widget. Default: `16px`.
+-   '--widget-password-requirements-item-gap' contains the space between the icon and the label of a requirement. Default: `4px`.
+
+The previous custom properties '--not-satisfied-color' and '--satisfied-color' are deprecated and will be removed in a future version. When a theme still sets them, they take precedence over the new properties.
 
 ## FAQ
 
