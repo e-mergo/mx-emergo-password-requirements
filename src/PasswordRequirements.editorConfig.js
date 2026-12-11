@@ -1,3 +1,4 @@
+import { getConfigurationProblems } from "./util/configuration-problems";
 import { getPreviewRequirements } from "./util/preview-requirements";
 
 /**
@@ -73,4 +74,16 @@ function getRequirementPreview({ label, dynamic }, mutedColor) {
  */
 export function getCustomCaption(values, platform) {
     return values.passwordAttribute ? `Password Requirements (${values.passwordAttribute})` : "Password Requirements";
+}
+
+/**
+ * Return the configuration problems to show in Studio Pro
+ *
+ * @since 1.1.0
+ *
+ * @param  {Object} values Widget property values.
+ * @return {Array}  Problems
+ */
+export function check(values) {
+    return getConfigurationProblems(values);
 }
