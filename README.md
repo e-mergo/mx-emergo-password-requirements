@@ -25,7 +25,7 @@ Set the requirements of the password to mimic the security setup. The widget can
 The widget counts characters the same way as the Mendix runtime, which depends on the Mendix version:
 
 -   **Symbols**: only these characters count as a symbol: `` `~!@#$%^&*()-_=+[{]}\|;:'"<,>./? ``. A space, accented letters and other characters like `€` or `§` do not count as a symbol.
--   **Digits and letters in Mendix 10.18 and later**: any Unicode digit and letter counts, so `é` counts as a lowercase letter and `É` as an uppercase letter.
+-   **Digits and letters in Mendix 10.13 and later**: any Unicode digit and letter counts, so `é` counts as a lowercase letter and `É` as an uppercase letter.
 -   **Digits and letters in earlier Mendix versions**: only `0-9`, `a-z` and `A-Z` count. Accented letters like `é` do not count as a letter.
 -   **Length**: characters outside the Basic Multilingual Plane, like most emoji, count as two characters.
 

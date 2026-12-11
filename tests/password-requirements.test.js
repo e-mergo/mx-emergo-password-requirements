@@ -168,7 +168,7 @@ describe("evaluateRequirements", () => {
             });
         });
 
-        describe("with Unicode characters (Mendix 10.18 and later)", () => {
+        describe("with Unicode characters (Mendix 10.13 and later)", () => {
             const unicodePolicy = { ...fullPolicy, unicodeCharacters: true };
 
             it("counts accented and non-Latin letters as letters", () => {
@@ -243,13 +243,19 @@ describe("usesUnicodeCharacters", () => {
         assert.equal(usesUnicodeCharacters("9.24.44.121539"), false);
     });
 
-    it("is false for Mendix 10 before 10.18", () => {
+    it("is false for Mendix 10 before 10.13", () => {
         assert.equal(usesUnicodeCharacters("10.0.0.12345"), false);
-        assert.equal(usesUnicodeCharacters("10.17.9.99999"), false);
+        assert.equal(usesUnicodeCharacters("10.6.0.23934"), false);
+        assert.equal(usesUnicodeCharacters("10.6.25.81338"), false);
+        assert.equal(usesUnicodeCharacters("10.12.0.38909"), false);
+        assert.equal(usesUnicodeCharacters("10.12.99.99999"), false);
     });
 
-    it("is true from Mendix 10.18 on", () => {
-        assert.equal(usesUnicodeCharacters("10.18.0.1"), true);
+    it("is true from Mendix 10.13 on", () => {
+        assert.equal(usesUnicodeCharacters("10.13.0.1"), true);
+        assert.equal(usesUnicodeCharacters("10.13.0.41393"), true);
+        assert.equal(usesUnicodeCharacters("10.15.0.46408"), true);
+        assert.equal(usesUnicodeCharacters("10.17.9.99999"), true);
         assert.equal(usesUnicodeCharacters("10.18.3.58900"), true);
         assert.equal(usesUnicodeCharacters("10.24.28.129343"), true);
     });

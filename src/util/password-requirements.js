@@ -10,12 +10,13 @@ export const SYMBOLS = "`~!@#$%^&*()-_=+[{]}\\|;:'\"<,>./?";
 /**
  * First Mendix version that is known to check digits and letters with Unicode character classes
  *
- * Mendix 9.24 only accepts ASCII digits and letters, Mendix 10.18 and later accept any Unicode digit and
- * letter. The versions in between were not verified, so they are treated like Mendix 9.
+ * Mendix 9.24, 10.6 and 10.12 only accept ASCII digits and letters, Mendix 10.13 and later accept any Unicode
+ * digit and letter. Verified in the runtimes of 9.24.3, 9.24.44, 10.6.0, 10.6.25, 10.12.0, 10.13.0, 10.15.0,
+ * 10.18.3, 10.24 and 11.
  *
  * @type {Number[]}
  */
-const UNICODE_CHARACTERS_SINCE = [10, 18];
+const UNICODE_CHARACTERS_SINCE = [10, 13];
 
 // Character tests, per set of rules
 const CHARACTER_TESTS = {
