@@ -132,7 +132,7 @@ Requests for additional features can be posted in the widget's GitHub repository
 
 ## Changelog
 
-#### 1.1.0 - Unreleased
+#### 1.1.0 - 20261212
 
 -   Added status texts for screen readers, set in the _Satisfied_ and _Not satisfied_ captions under _Screen readers_. Changes in the status of a requirement are announced while the user types.
 -   Added the **widget-password-requirements** class name and the CSS custom properties `--widget-password-requirements-not-satisfied-color`, `--widget-password-requirements-satisfied-color`, `--widget-password-requirements-margin-bottom` and `--widget-password-requirements-item-gap`.
