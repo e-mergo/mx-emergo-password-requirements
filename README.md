@@ -33,7 +33,7 @@ The widget reads the Mendix version from the running app. When the version is un
 
 ### Icons
 
-Set the icons used for showing when a requirement is satisfied and when it is not satisfied.
+Set the icons used for showing when a requirement is satisfied and when it is not satisfied. Both icons are optional: without an icon, a requirement only shows its label. Without icons, the requirements differ only by color, which not every user can see. In that case, add another visual cue in your theme styles, like an icon through CSS on the **is-satisfied** and **not-satisfied** classes.
 
 ### Evaluation
 
