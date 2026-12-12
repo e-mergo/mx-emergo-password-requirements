@@ -134,6 +134,26 @@ Requests for additional features can be posted in the widget's GitHub repository
 
 #### 1.1.0 - Unreleased
 
+-   Added status texts for screen readers, set in the _Satisfied_ and _Not satisfied_ captions under _Screen readers_. Changes in the status of a requirement are announced while the user types.
+-   Added the **widget-password-requirements** class name and the CSS custom properties `--widget-password-requirements-not-satisfied-color`, `--widget-password-requirements-satisfied-color`, `--widget-password-requirements-margin-bottom` and `--widget-password-requirements-item-gap`.
+-   Added the **has-require-digit**, **has-require-mixed-case** and **has-require-symbol** class names, added to the widget when the requirement is enabled.
+-   Added the **is-empty** class name, added to the widget while the password is empty.
+-   Added the design mode and structure mode previews, and Studio Pro warnings for a negative minimum length, a policy with every requirement turned off, and a _Minimum length_ caption that does not show the minimum length.
+-   Added icons and tiles for the widget in the Studio Pro Toolbox, and moved the widget to the Authentication category.
+-   Changed the requirement checks to count characters like the Mendix runtime. Only the 32 symbols that Mendix accepts count as a symbol. From Mendix 10.13, any Unicode digit and letter counts; in earlier versions only `0-9`, `a-z` and `A-Z`.
+-   Changed the requirements to be rendered as a list (`ul` and `li` elements) that is labelled by the heading. Check theme styles that target the `div` elements of version 1.0.0.
+-   Changed the icons to be optional.
+-   Changed the heading to not be rendered when its caption is empty.
+-   Changed the widget to have a bottom margin of 16px, set with `--widget-password-requirements-margin-bottom`.
+-   Changed the evaluation attribute to only be written when the evaluation changes and the attribute is writable.
+-   Deprecated the **password-requirements** class name and the `--not-satisfied-color` and `--satisfied-color` custom properties. They still work in this version.
+-   Fixed the **require-digit**, **require-mixed-case** and **require-symbol** class names being added to the widget whatever the policy. They are no longer added to the widget; use the new **has-require-** class names instead.
+-   Fixed an error when the _Evaluation_ attribute is not set.
+-   Fixed errors while the password or the policy expressions are loading. The widget now renders once they are available.
+-   Fixed only the first `%num%` in the _Minimum length_ caption being replaced.
+-   Fixed screen readers announcing the file name of image icons.
+-   Fixed the widget's package path in the package declaration.
+
 #### 1.0.0 - 20251003 - Mendix 9.24.3
 
 Initial release.
